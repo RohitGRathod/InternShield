@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { Trust_meter } from '../components'
 import { useParams } from 'react-router'
-import useGetInternship from '../hooks/useGetInternship'
+
 import "../App.css"
+
+import { Trust_meter } from '../components'
+import useGetInternship from '../hooks/useGetInternship'
 function Result_analysis_box({ title, sub_text }) {
   return (
     <div className='w-40 md:w-50 h-22.5 md:h-25 rounded-xl bg-[#410b0297] p-5 text-center flex flex-col justify-center items-center gap-1'>
@@ -73,7 +75,7 @@ function Analysis_result() {
   {
     if (!loading) return (
 
-      <div className=' text-[#F5F5F5]'>
+      <div className=' text-[#F5F5F5] p-5 md:p-20'>
 
         {/* Section 1 */}
         <div className='grid grid-cols-1 lg:grid-cols-2 justify-self-center justify-items-center gap-10 md:gap-20'>

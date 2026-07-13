@@ -5,12 +5,14 @@ import Analyze_with_url from "./analyze_with_url";
 import Analyze_with_input from "./analyze_with_input";
 import Trust_meter from "./Trust_meter";
 import Loading_bar from "./Loading_bar";
+import How_we_work from "./How_we_work";
 export{
     Navbar,
     Footer,
     Analyze_with_url,
     Analyze_with_input,
     Loading_bar,
-    Trust_meter
+    Trust_meter,
+    How_we_work
     
 }

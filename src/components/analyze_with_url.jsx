@@ -1,7 +1,10 @@
 import React, { useState,useEffect } from 'react'
 import { useNavigate } from 'react-router'
+
 import useAnalyze from '../hooks/useAnalyze'
+
 import "../App.css"
+
 function Analyze_with_url({ variant,loading,error,result,analyze_by_url }) {
   const [url, setUrl] = useState({
     url:""

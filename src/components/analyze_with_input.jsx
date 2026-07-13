@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router'
+
 import useAnalyze from '../hooks/useAnalyze'
+
+
 export default function Analyze_with_input({analyze_by_desc,loading,error,result}) {
   const [internshipInfo, setInternshipinfo] = useState({
     companyName: "",

@@ -1,6 +1,9 @@
 import React from 'react'
-import logo from "/Logo.png"
+
 import { useNavigate } from 'react-router'
+
+import logo from "/Logo.png"
+
 function Footer() {
   const links = [
     {
