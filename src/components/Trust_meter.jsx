@@ -10,7 +10,7 @@ function Snapshot_box({ flag_title, flag_result,stroke_color }) {
         <div className='w-[140px] md:w-[180px] h-[80px] md:h-[100px]  rounded-xl shadow-lg bg-[#ffffff0d] border-[#ffffff1f] '>
             <p className='text-sm md:text-lg font-bold py-2 px-4 text-[#e78282e8]'>{flag_title}</p>
             
-            <p className={`text-sm md:text-xl font-bold px-5 text-[${stroke_color}] `}>{flag_result}</p>
+            <p className="text-sm md:text-xl font-bold px-5" style={{color:`${stroke_color}`}} >{flag_result}</p>
         </div>
     );
 }
@@ -61,7 +61,7 @@ function Trust_meter({amount=0,flag_result,stroke_color}) {
 
             <div className='w-full p-4 grid grid-cols-2  gap-5  justify-items-center'>
                 <Snapshot_box flag_title="Flag" flag_result={flag_result} stroke_color={stroke_color} />
-                <Snapshot_box flag_title="Internship Mode" flag_result="Remote" />
+                {/* <Snapshot_box flag_title="Internship Mode" flag_result="Remote" /> */}
                
             </div>
 

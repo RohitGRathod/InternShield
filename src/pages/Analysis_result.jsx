@@ -39,13 +39,13 @@ function Analysis_result() {
     if (internship_red_flags.length > 0) {
       setInternship_red_flags([])
     }
-    if (result && !result.company_website) {
+    if (result && result.company_website == false) {
       setInternship_red_flags(prev => [...prev, { "Company Website": "Not found" }])
     }
-    if (result && !result.isInterview) {
+    if (result && result.isInterview == false) {
       setInternship_red_flags(prev => [...prev, { "Interview": "Not found" }])
     }
-    if (result && !result.isRegistrationFee) {
+    if (result && result.isRegistrationFee == true) {
       setInternship_red_flags(prev => [...prev, { "Registration Fee": "Found" }])
     }
 
@@ -102,7 +102,11 @@ function Analysis_result() {
             </div>
             {/* Add bound */}
             <div className='w-full p-4 text-xl line-clamp-2 overflow-hidden'>
-              {result && result.reason}
+              {
+                (result && result.reason) ? result.reason : <p>The internship is legitimate
+                  <span className="font-bold p-1 text-[#EF4444]">No readflags found</span>. You can apply for the internship with confidence!!
+                </p>
+              }
             </div>
 
             {/* In future report scam button */}
@@ -118,7 +122,7 @@ function Analysis_result() {
           {/*add internship title */}
           <h2 className='text-2xl font-bold  px-5 text-center'>Is internship  legitimate?</h2>
           {
-            internship_red_flags.length == 0 && <p className='text-2xl font-semibold text-center w-full p-5'>No red flags detected</p>
+            internship_red_flags.length == 0 && <p className='text-xl font-semibold text-center w-full p-5 text-[#EF4444]'>No red flags detected</p>
           }
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 p-2 md:p-4 justify-items-center' >
             {
@@ -140,10 +144,15 @@ function Analysis_result() {
           <h2 className='w-full text-2xl font-bold p-5 text-center'>Why this Internship is flagged as scam?</h2>
           <div className='w-2/3 shadow-lg rounded-2xl p-5 bg-linear-to-br from-[#050816] via-[#080c1966] to-[#0b1224b3]'>
             {
-              !reasons && <p className='text-2xl font-semibold text-center  w-full p-5'>No scam detected</p>
+              reasons.length == 0 && 
+              <div>
+
+              <p className='text-2xl font-semibold text-center  w-full pt-5'>No scam detected</p>
+              <p className='text-xl text-center pt-2 text-[#00C853]'>You can apply with confidence</p>
+              </div>
             }
             {
-              reasons &&
+              reasons.length > 0 &&
               reasons.map((item, index) => (
                 <div key={index} className='flex gap-2 items-center'>
 
