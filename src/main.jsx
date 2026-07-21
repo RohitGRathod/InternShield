@@ -19,6 +19,7 @@ const router = createBrowserRouter((
       <Route path='/analyze/analysis-result/:id' element={<Analysis_result/>} />
       <Route path='/contact' element={<Contact/>} />
       <Route path='about-us' element={<About/>} />
+      
 
     </Route>
   )

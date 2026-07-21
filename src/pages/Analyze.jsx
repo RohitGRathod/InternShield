@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from 'react'
+import React, { useState,useEffect, useContext } from 'react'
 import { useNavigate } from 'react-router'
 
 import "../App.css"
@@ -6,10 +6,12 @@ import "../App.css"
 import { Analyze_with_input, Analyze_with_url } from '../components'
 import useAnalyze from '../hooks/useAnalyze'
 
+import { FormContext } from '../context/FormContext'
+
 function Analyze() {
     const [inputActive, setInputActive] = useState(true)
     const analyzeHook = useAnalyze()
-
+    const {isFormOpen} = useContext(FormContext)
     const {loading,result} = analyzeHook
    
     const navigate = useNavigate()
@@ -31,7 +33,7 @@ function Analyze() {
     }
    
     return (
-        <div className='text-[#F5F5F5] flex justify-center items-center min-h-screen p-5 md:p-20'>
+        <div className={`text-[#F5F5F5] flex justify-center items-center min-h-screen p-5 md:p-20 ${isFormOpen ? "blur-sm" : ""}`}>
             <div className='w-11/12 min-h-screen rounded-2xl shadow-xl bg-linear-to-br from-[#050816] via-[#080c1966] to-[#0b1224b3]  '>
 
 

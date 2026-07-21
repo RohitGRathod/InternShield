@@ -12,7 +12,7 @@ export async function analyze(data,endpoint){
     );
     
     const result = await response.json()
-    console.log("result at service",result)
+    
     return result
 }
 export async function get_Internship(id){

@@ -6,6 +6,7 @@ import Analyze_with_input from "./analyze_with_input";
 import Trust_meter from "./Trust_meter";
 import Loading_bar from "./Loading_bar";
 import How_we_work from "./How_we_work";
+import Report_internship from "./Report_intership"
 export{
     Navbar,
     Footer,
@@ -13,6 +14,7 @@ export{
     Analyze_with_input,
     Loading_bar,
     Trust_meter,
-    How_we_work
+    How_we_work,
+    Report_internship
     
 }

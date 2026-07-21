@@ -1,15 +1,15 @@
-import React, { useEffect } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import useAnalyze from '../hooks/useAnalyze'
-import { Analyze_with_url, How_we_work } from '../components'
+import { Analyze_with_url, How_we_work, Report_internship } from '../components'
 
 import '../App.css'
 import tick from "/check.png"
 import indeedLogo from "/indeed-logo.png"
 import internshalaLogo from "/internshala_logo.png"
 import unstopLogo from "/unstop-logo.webp"
-
+import { FormContext } from '../context/FormContext'
 
 function Platform_support({ Img, heading }) {
   return (
@@ -24,11 +24,13 @@ function Home() {
 
   // For analyzing using url
   const analyzeHook = useAnalyze()
+  const { setIsFormOpen, isFormOpen } = useContext(FormContext)
+  
   const { loading, result } = analyzeHook
   const navigate = useNavigate()
   useEffect(() => {
     if (result)
-      navigate(`analysis-result/${result.id}`)
+      navigate(`analyze/analysis-result/${result.id}`)
   }, [result, navigate])
 
   // Loading while analyzing
@@ -64,66 +66,68 @@ function Home() {
     "Instant Results"
   ]
   return (
-    <div className='text-[#F5F5F5]  min-h-screen mt-25 p-5 md:p-20'>
+    <div>
+      
+      <div className={`text-[#F5F5F5] min-h-screen mt-25 p-5 md:p-20 ${isFormOpen ? "blur-sm" : ""}`}>
+        {/* Section 1 A: Hero section */}
+        <div className="hero-section flex items-center justify-center">
 
-      {/* Section 1 A: Hero section */}
-      <div className="hero-section flex items-center justify-center">
+          <div className="description-and-title w-full  flex flex-col justify-center items-center">
+            <h1 className='text-3xl text-center'>Welcome to <span className='font-bold font-sans text-[#B0B0B0]'>INTERNSHIELD</span></h1>
+            <p className='text-2xl text-[#FF6F00]  pt-4 text-center'>Verify Every Internship Before You Apply.</p>
+            <div className='flex justify-center items-center  text-center mt-4'>
+              <p className='w-full md:w-2/3 text-xl text-center'>Analyze internship postings, company details, and recruiter information to identify warning signs before you invest your time or share your personal information.</p>
 
-        <div className="description-and-title w-full  flex flex-col justify-center items-center">
-          <h1 className='text-3xl text-center'>Welcome to <span className='font-bold font-sans text-[#B0B0B0]'>INTERNSHIELD</span></h1>
-          <p className='text-2xl text-[#FF6F00]  pt-4 text-center'>Verify Every Internship Before You Apply.</p>
-          <div className='flex justify-center items-center  text-center mt-4'>
-            <p className='w-full md:w-2/3 text-xl text-center'>Analyze internship postings, company details, and recruiter information to identify warning signs before you invest your time or share your personal information.</p>
+            </div>
 
           </div>
+        </div>
+
+        {/* Section 1 B : Input to analyze with url */}
+        <div className='mt-5 w-full'>
+          <Analyze_with_url {...analyzeHook} />
 
         </div>
-      </div>
 
-      {/* Section 1 B : Input to analyze with url */}
-      <div className='mt-5 w-full'>
-        <Analyze_with_url />
-
-      </div>
-
-      {/* Section 1 C : trust showing options */}
-      <div className='w-1/2  mt-10 grid grid-cols-1 md:grid-cols-3 justify-self-center gap-2'>
-        {
-          infoOpt.map((item, index) => (
-            <div key={index} className='w-full flex justify-center items-center gap-1'>
-              <img src={tick} alt="check" className='w-5 h-5 object-contain' />
-              <p >{item}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      {/* Section 2 */}
-      {/* platform we support */}
-      <div className='bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-5 rounded-2xl mt-20 flex flex-wrap justify-center items-center'>
-        <div className='w-full p-5'>
-          <h1 className='w-full text-3xl text-center font-bold'>Analyze Internships From Your Favorite Platforms</h1>
-          <p className='text-lg pt-3 text-center'>Verify internship listings from popular job boards and company career pages in one place.</p>
-        </div>
-        <div className='w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 justify-items-center'>
-
+        {/* Section 1 C : trust showing options */}
+        <div className='w-1/2  mt-10 grid grid-cols-1 md:grid-cols-3 justify-self-center gap-2'>
           {
-            platformSupport.map((item, index) => (
-              <div key={index} className='m-2'>
-                <Platform_support {...item} />
+            infoOpt.map((item, index) => (
+              <div key={index} className='w-full flex justify-center items-center gap-1'>
+                <img src={tick} alt="check" className='w-5 h-5 object-contain' />
+                <p >{item}</p>
               </div>
             ))
           }
         </div>
-        <div className='text-sm p-3 w-full text-center'>
-          *InternShield is an independent analysis tool and is not affiliated with these platforms.
+
+        {/* Section 2 */}
+        {/* platform we support */}
+        <div className='bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-5 rounded-2xl mt-20 flex flex-wrap justify-center items-center'>
+          <div className='w-full p-5'>
+            <h1 className='w-full text-3xl text-center font-bold'>Analyze Internships From Your Favorite Platforms</h1>
+            <p className='text-lg pt-3 text-center'>Verify internship listings from popular job boards and company career pages in one place.</p>
+          </div>
+          <div className='w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 justify-items-center'>
+
+            {
+              platformSupport.map((item, index) => (
+                <div key={index} className='m-2'>
+                  <Platform_support {...item} />
+                </div>
+              ))
+            }
+          </div>
+          <div className='text-sm p-3 w-full text-center'>
+            *InternShield is an independent analysis tool and is not affiliated with these platforms.
+          </div>
         </div>
-      </div>
-        
-      {/* Section 3 */}
-      {/* how we work */}
-      <div>
-        <How_we_work />
+
+        {/* Section 3 */}
+        {/* how we work */}
+        <div>
+          <How_we_work />
+        </div>
       </div>
     </div>
   )

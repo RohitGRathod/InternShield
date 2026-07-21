@@ -1,10 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 
 import "../App.css"
 
 import { Trust_meter } from '../components'
 import useGetInternship from '../hooks/useGetInternship'
+
+import { FormContext } from '../context/FormContext'
+
 function Result_analysis_box({ title, sub_text }) {
   return (
     <div className='w-40 md:w-50 h-22.5 md:h-25 rounded-xl bg-[#410b0297] p-5 text-center flex flex-col justify-center items-center gap-1'>
@@ -17,7 +20,7 @@ function Analysis_result() {
   const { id } = useParams()
   const [reasons, setReasons] = useState([])
   const { loading, error, result } = useGetInternship(id)
-
+  const {isFormOpen} = useContext(FormContext)
   const [internship_red_flags, setInternship_red_flags] = useState([])
   const [internshipResult, setInternshipResult] = useState("")
   const [color, setColor] = useState("")
@@ -75,7 +78,7 @@ function Analysis_result() {
   {
     if (!loading) return (
 
-      <div className=' text-[#F5F5F5] p-5 md:p-20'>
+      <div className={` text-[#F5F5F5] p-5 md:p-20 ${isFormOpen ? "blur-sm" : ""}`}>
 
         {/* Section 1 */}
         <div className='grid grid-cols-1 lg:grid-cols-2 justify-self-center justify-items-center gap-10 md:gap-20'>

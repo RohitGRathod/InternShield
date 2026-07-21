@@ -1,6 +1,6 @@
 body {
     margin: 0;
-    background: #050816;
+    background: #050819;
 }
 
 .bg-animation {
@@ -146,4 +146,18 @@ body {
   87% {
     box-shadow: 0.2em -0.2em 0 0 currentcolor;
   }
+}
+
+
+.pill-button {
+  padding: 10px 30px;
+  font-size: 16px;
+  border-radius: 25px; /* Half of height for perfect pill shape */
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+}
+.pill-button:hover {
+  background-color: #45a049;
 }
