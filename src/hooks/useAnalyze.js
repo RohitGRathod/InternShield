@@ -16,7 +16,7 @@ export default function useAnalyze() {
             
 
         } catch (err) {
-            setError(err)
+            setError(true)
         } finally {
             setLoading(false)
         }
@@ -29,7 +29,7 @@ export default function useAnalyze() {
             const response = await Analyze.Analyze_by_url(url)
             setResult(response)
         } catch (err) {
-            setError(err)
+            setError(true)
         } finally {
             setLoading(false)
         }

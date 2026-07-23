@@ -3,7 +3,7 @@ import { useParams } from 'react-router'
 
 import "../App.css"
 
-import { Trust_meter } from '../components'
+import { Trust_meter, Flags_we_detect } from '../components'
 import useGetInternship from '../hooks/useGetInternship'
 
 import { FormContext } from '../context/FormContext'
@@ -78,7 +78,7 @@ function Analysis_result() {
   {
     if (!loading) return (
 
-      <div className={` text-[#F5F5F5] p-5 md:p-20 ${isFormOpen ? "blur-sm" : ""}`}>
+      <div className={` text-[#F5F5F5] pt-20 ${isFormOpen ? "blur-sm" : ""}`}>
 
         {/* Section 1 */}
         <div className='grid grid-cols-1 lg:grid-cols-2 justify-self-center justify-items-center gap-10 md:gap-20'>
@@ -121,7 +121,7 @@ function Analysis_result() {
         </div>
 
         {/* Section 2 : Internships red flags */}
-        <div className='w-full mt-7 md:mt-15'>
+        <div className='w-full mt-7 md:mt-20 p-10  bg-[#08101f85]'>
           {/*add internship title */}
           <h2 className='text-2xl font-bold  px-5 text-center'>Is internship  legitimate?</h2>
           {
@@ -144,8 +144,8 @@ function Analysis_result() {
 
         {/* Section 3 : Reason for intership being scammy */}
         <div className='w-full flex flex-wrap justify-center items-center'>
-          <h2 className='w-full text-2xl font-bold p-5 text-center'>Why this Internship is flagged as scam?</h2>
-          <div className='w-2/3 shadow-lg rounded-2xl p-5 bg-linear-to-br from-[#050816] via-[#080c1966] to-[#0b1224b3]'>
+          <div className='w-full shadow-lg  p-10 bg-[#0d162ab7]'>
+          <h2 className='w-full text-2xl font-bold text-center'>Why this Internship is flagged as scam?</h2>
             {
               reasons.length == 0 && 
               <div>
@@ -154,10 +154,12 @@ function Analysis_result() {
               <p className='text-xl text-center pt-2 text-[#00C853]'>You can apply with confidence</p>
               </div>
             }
-            {
+            
+              <div className='w-full pt-10'>
+                {
               reasons.length > 0 &&
               reasons.map((item, index) => (
-                <div key={index} className='flex gap-2 items-center'>
+                <div key={index} className='flex gap-2 justify-center items-center'>
 
                   <div className='w-3 h-3 rounded-full bg-[#EF4444]'></div>
                   <div className='text-lg'>
@@ -166,14 +168,16 @@ function Analysis_result() {
                 </div>
               ))
             }
+            </div>
           </div>
 
         </div>
 
-        {/* Section 4 : How it works
-      <div>
-
-      </div> */}
+        {/* Section 4 : How it works */}
+        <div>
+          <Flags_we_detect />
+        </div>
+      
 
         {/* Company analysis you can add */}
       </div>

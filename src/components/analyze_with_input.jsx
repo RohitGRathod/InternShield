@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router'
-
+import toast from 'react-hot-toast'
 import useAnalyze from '../hooks/useAnalyze'
 
 
@@ -17,6 +17,9 @@ export default function Analyze_with_input({analyze_by_desc,loading,error,result
  
 
   const handleSubmission = async (e) => {
+    if(error) {
+      toast.error("Error occurred while analyzing the description. Please try again.")
+    }
     e.preventDefault()
     try {
       await analyze_by_desc(internshipInfo)

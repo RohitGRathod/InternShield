@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import useAnalyze from '../hooks/useAnalyze'
-import { Analyze_with_url, How_we_work, Report_internship } from '../components'
+import { Analyze_with_url, How_we_work, Report_internship,Flags_we_detect } from '../components'
 
 import '../App.css'
 import tick from "/check.png"
@@ -68,7 +68,7 @@ function Home() {
   return (
     <div>
       
-      <div className={`text-[#F5F5F5] min-h-screen mt-25 p-5 md:p-20 ${isFormOpen ? "blur-sm" : ""}`}>
+      <div className={`text-[#F5F5F5] min-h-screen mt-35  ${isFormOpen ? "blur-sm" : ""}`}>
         {/* Section 1 A: Hero section */}
         <div className="hero-section flex items-center justify-center">
 
@@ -103,12 +103,12 @@ function Home() {
 
         {/* Section 2 */}
         {/* platform we support */}
-        <div className='bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-5 rounded-2xl mt-20 flex flex-wrap justify-center items-center'>
+        <div className=' bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-10 mt-20 md:mt-40 flex flex-wrap justify-center items-center'>
           <div className='w-full p-5'>
             <h1 className='w-full text-3xl text-center font-bold'>Analyze Internships From Your Favorite Platforms</h1>
             <p className='text-lg pt-3 text-center'>Verify internship listings from popular job boards and company career pages in one place.</p>
           </div>
-          <div className='w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 justify-items-center'>
+          <div className='w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 justify-items-center'>
 
             {
               platformSupport.map((item, index) => (
@@ -118,7 +118,7 @@ function Home() {
               ))
             }
           </div>
-          <div className='text-sm p-3 w-full text-center'>
+          <div className='text-sm p-3 mt-5 w-full text-center'>
             *InternShield is an independent analysis tool and is not affiliated with these platforms.
           </div>
         </div>
@@ -127,6 +127,12 @@ function Home() {
         {/* how we work */}
         <div>
           <How_we_work />
+        </div>
+
+        {/* Section 4 */}
+        {/* Red Flags we detect */}
+        <div>
+          <Flags_we_detect />
         </div>
       </div>
     </div>

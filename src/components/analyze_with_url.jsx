@@ -1,6 +1,6 @@
 import React, { useState,useEffect } from 'react'
 import { useNavigate } from 'react-router'
-
+import toast from 'react-hot-toast'
 import useAnalyze from '../hooks/useAnalyze'
 
 import "../App.css"
@@ -13,11 +13,15 @@ function Analyze_with_url({ variant,loading,error,result,analyze_by_url }) {
   
 
   const handleSubmit = async (e) => {
+    if(error){
+      toast.error("Error occurred while analyzing the URL. Please try again.")
+    }
     e.preventDefault()
     try{
       await analyze_by_url(url)
     }catch(err){
       console.error(err)
+      console.error("At analyze_with_url.jsx: Error occurred while analyzing the URL:", error)
     }
     
     

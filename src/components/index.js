@@ -7,6 +7,7 @@ import Trust_meter from "./Trust_meter";
 import Loading_bar from "./Loading_bar";
 import How_we_work from "./How_we_work";
 import Report_internship from "./Report_intership"
+import Flags_we_detect from "./Flags_we_detect";
 export{
     Navbar,
     Footer,
@@ -15,6 +16,7 @@ export{
     Loading_bar,
     Trust_meter,
     How_we_work,
-    Report_internship
+    Report_internship,
+    Flags_we_detect
     
 }
