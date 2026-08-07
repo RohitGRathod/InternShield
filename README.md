@@ -144,16 +144,33 @@ Reasons:
                   └──────────────────┘
 ```
 
+## Project Goals
+InternShield was built with three primary goals:
+
+1. Awareness
+
+Help students recognize common internship scam patterns.
+
+2. Automation
+
+Reduce the amount of manual research required to investigate internship opportunities.
+
+3. Transparency
+
+Instead of providing only a simple "Safe/Unsafe" label, provide reasons and evidence behind the assessment.
 ### Local setup
 
 - Fork the repo
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/InternShield.git
-
+```
 -Install dependencies
+```bash
 npm install
-
+```
 
 -Run the server
+```bash
 npm run dev
+```
