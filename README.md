@@ -95,10 +95,12 @@ Reasons:
 - Suspicious application domain
 - Unrealistic stipend
 - Missing company information
----
-### System Architecture
 
-```bash
+```
+---
+
+
+``` bash
                          ┌──────────────────────┐
                          │       User           │
                          └──────────┬───────────┘
@@ -141,6 +143,7 @@ Reasons:
                   │ React Result UI  │
                   └──────────────────┘
 ---
+
 ### Local setup
 
 -Fork The Repo
