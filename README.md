@@ -1,5 +1,7 @@
 # 🛡️ InternShield
 
+## Deployment Link
+https://intern-shield-seven.vercel.app/
 ### AI-Assisted Internship Scam Detection Platform
 
 InternShield is a web-based platform designed to help students identify potentially fraudulent or suspicious internship opportunities before applying or sharing personal information.
