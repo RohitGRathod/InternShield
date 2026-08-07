@@ -165,12 +165,12 @@ Instead of providing only a simple "Safe/Unsafe" label, provide reasons and evid
 ```bash
 git clone https://github.com/YOUR_USERNAME/InternShield.git
 ```
--Install dependencies
+- Install dependencies
 ```bash
 npm install
 ```
 
--Run the server
+- Run the server
 ```bash
 npm run dev
 ```
