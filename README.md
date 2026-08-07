@@ -99,7 +99,7 @@ Reasons:
 ```
 ---
 
-
+## Architecture
 ``` bash
                          ┌──────────────────────┐
                          │       User           │
@@ -142,18 +142,18 @@ Reasons:
                   ┌──────────────────┐
                   │ React Result UI  │
                   └──────────────────┘
----
+```
 
 ### Local setup
 
--Fork The Repo
+- Fork the repo
+
 ```bash
-    git clone https://github.com/YOUR_USERNAME/InternShield.git
+git clone https://github.com/YOUR_USERNAME/InternShield.git
 
 -Install dependencies
-```bash
-    npm install
+npm install
 
---Run the server
-```bash
-    npm run dev
+
+-Run the server
+npm run dev
