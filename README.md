@@ -95,7 +95,7 @@ Reasons:
 - Suspicious application domain
 - Unrealistic stipend
 - Missing company information
-
+---
 ### System Architecture
 
 ```bash
