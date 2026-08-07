@@ -17,12 +17,12 @@ export default function Analyze_with_input({analyze_by_desc,loading,error,result
  
 
   const handleSubmission = async (e) => {
-    if(error) {
-      toast.error("Error occurred while analyzing the description. Please try again.")
-    }
     e.preventDefault()
     try {
       await analyze_by_desc(internshipInfo)
+      if(error) {
+        toast.error("Error occurred while analyzing the description. Please try again.")
+      }
       
     } catch (err) {
       console.error(err)

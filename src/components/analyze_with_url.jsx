@@ -13,12 +13,13 @@ function Analyze_with_url({ variant,loading,error,result,analyze_by_url }) {
   
 
   const handleSubmit = async (e) => {
-    if(error){
-      toast.error("Error occurred while analyzing the URL. Please try again.")
-    }
     e.preventDefault()
     try{
       await analyze_by_url(url)
+      
+      if(error){
+        toast.error("Error occurred while analyzing the URL. Please try again.")
+      }
     }catch(err){
       console.error(err)
       console.error("At analyze_with_url.jsx: Error occurred while analyzing the URL:", error)
@@ -32,6 +33,7 @@ function Analyze_with_url({ variant,loading,error,result,analyze_by_url }) {
     
   return (
     <div className='w-full text-[#b9d6f2] flex  justify-center gap-4'>
+      
 
       <form action="" onSubmit={handleSubmit} className={`w-full p-5  ${variant === "analysis_page" ? "w-full lg:w-3/4" : "lg:w-1/2 sm:w-full md:w-full"}`}>
 
