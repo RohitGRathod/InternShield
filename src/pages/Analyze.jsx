@@ -1,6 +1,6 @@
 import React, { useState,useEffect, useContext } from 'react'
 import { useNavigate } from 'react-router'
-
+import toast from 'react-hot-toast'
 import "../App.css"
 
 import { Analyze_with_input, Analyze_with_url } from '../components'
@@ -12,14 +12,17 @@ function Analyze() {
     const [inputActive, setInputActive] = useState(true)
     const analyzeHook = useAnalyze()
     const {isFormOpen} = useContext(FormContext)
-    const {loading,result} = analyzeHook
+    const {loading,result,error} = analyzeHook
    
     const navigate = useNavigate()
     useEffect(() => {
-    
+    console.log(error)
       if (result)
         navigate(`analysis-result/${result.id}`)
-    }, [result, navigate])
+      if(error){
+        toast.error("Error occurred while analyzing the input. Please try again.")
+      }
+    }, [result, navigate,error])
     if(loading){
         return(
             <div className='w-full text-[#b9d6f2] flex justify-center  min-h-screen gap-4'>

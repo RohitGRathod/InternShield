@@ -159,10 +159,10 @@ function Analysis_result() {
                 {
               reasons.length > 0 &&
               reasons.map((item, index) => (
-                <div key={index} className='flex gap-2 justify-center items-center'>
+                <div key={index} className='flex gap-3 justify-start items-center'>
 
                   <div className='w-3 h-3 rounded-full bg-[#EF4444]'></div>
-                  <div className='text-lg'>
+                  <div className='text-lg pl-2 text-left md:text-xl font-semibold'>
                     {item}
                   </div>
                 </div>

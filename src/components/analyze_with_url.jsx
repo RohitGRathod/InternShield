@@ -17,11 +17,12 @@ function Analyze_with_url({ variant,loading,error,result,analyze_by_url }) {
     try{
       await analyze_by_url(url)
       
-      if(error){
-        toast.error("Error occurred while analyzing the URL. Please try again.")
-      }
+      // if(error){
+      //   toast.error("Error occurred while analyzing the URL. Please try again.")
+      // }
     }catch(err){
       console.error(err)
+      // toast.error("Error occurred while analyzing the URL. Please try again.")
       console.error("At analyze_with_url.jsx: Error occurred while analyzing the URL:", error)
     }
     
