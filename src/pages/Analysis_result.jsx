@@ -55,7 +55,7 @@ function Analysis_result() {
   }
   const converToArr = (data) => {
     if (!data) return []
-    const res = data.split(",")
+    const res = data.split(".,")
     return res
   }
   useEffect(() => {
