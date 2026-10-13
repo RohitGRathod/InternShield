@@ -21,7 +21,7 @@ function Footer() {
   ]
   const navigate = useNavigate()
   return (
-    <div className='w-full flex flex-wrap justify-center items-center p-10 bg-[#0B1224] text-[#B6C2D1] border-t  border-[#e2b46040]'>
+    <div className='w-full flex flex-wrap justify-center items-center p-10 bg-[#0B1224] text-[#B6C2D1] border-t mt-5  border-[#e2b46040]'>
       <div className='w-full grid grid-cols-1 md:grid-cols-2 justify-items-center'>
 
         {/* Aside section 1 */}

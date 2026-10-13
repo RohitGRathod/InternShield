@@ -41,7 +41,7 @@ const Flags_we_detect = () => {
         },
     ]
   return (
-    <div className='w-full bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-10 flex flex-wrap justify-center items-center'>
+    <div className='w-full bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-10 flex flex-wrap justify-center items-center rounded-xl'>
         <h1 className='w-full text-2xl md:text-5xl text-center font-bold'>Red Flags We Detect</h1>
         <p className='text-lg md:text-xl lg:text-2xl pt-3 text-center'>We identify these common scam patterns</p>
         <div className='px-10 pt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center gap-5 '>

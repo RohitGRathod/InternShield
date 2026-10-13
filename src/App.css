@@ -73,34 +73,48 @@ body {
 }
 .loader {
   --color-1: #fff;
-  --color-2: #ff3d00;
   --size: 1px;
 
-  transform: rotateZ(45deg);
-  perspective: calc(1000 * var(--size));
-  border-radius: 50%;
   width: calc(48 * var(--size));
   height: calc(48 * var(--size));
-  color: var(--color-1);
-}
-.loader:before,
-.loader:after {
-  content: '';
   display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: inherit;
-  height: inherit;
+  margin: calc(20 * var(--size)) auto;
+  position: relative;
+  border: calc(3 * var(--size)) solid var(--color-1);
   border-radius: 50%;
-  transform: rotateX(70deg);
-  animation: 1s spin linear infinite;
+  box-sizing: border-box;
+  animation: animloader 2s linear infinite;
 }
-.loader:after {
-  color: var(--color-2);
-  transform: rotateY(70deg);
-  animation-delay: 0.4s;
+.loader::after {
+  content: '';
+  box-sizing: border-box;
+  width: calc(6 * var(--size));
+  height: calc(24 * var(--size));
+  background: var(--color-1);
+  transform: rotate(-45deg);
+  position: absolute;
+  bottom: calc(-20 * var(--size));
+  left: calc(46 * var(--size));
 }
+
+@keyframes animloader {
+  0% {
+    transform: translate(calc(-10 * var(--size)), calc(-10 * var(--size)));
+  }
+  25% {
+    transform: translate(calc(-10 * var(--size)), calc(10 * var(--size)));
+  }
+  50% {
+    transform: translate(calc(10 * var(--size)), calc(10 * var(--size)));
+  }
+  75% {
+    transform: translate(calc(10 * var(--size)), calc(-10 * var(--size)));
+  }
+  100% {
+    transform: translate(calc(-10 * var(--size)), calc(-10 * var(--size)));
+  }
+}
+
 
 @keyframes rotate {
   0% {

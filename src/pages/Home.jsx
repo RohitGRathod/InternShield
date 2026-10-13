@@ -13,7 +13,7 @@ import { FormContext } from '../context/FormContext'
 
 function Platform_support({ Img, heading }) {
   return (
-    <div className='w-40 lg:w-50 h-40 lg:h-50 p-2 flex justify-center items-center flex-col gap-3 bg-[#ffffff08] border rounded-lg border-[#ffffff0f] hover:-translate-y-1  '>
+    <div className='w-30 md:w-35 md:h-45 lg:w-50 h-40 lg:h-50 p-2 flex justify-center items-center flex-col gap-3 bg-[#ffffff08] border rounded-lg border-[#ffffff0f] hover:-translate-y-1  '>
       <img src={Img} alt="" className='w-20 lg:w-30 h-20 lg:h-30 object-contain' />
       <h1 className='text-xl text-center font-bold'>{heading}</h1>
     </div>
@@ -66,9 +66,9 @@ function Home() {
     "Instant Results"
   ]
   return (
-    <div>
+    <div className='flex justify-center items-center'>
       
-      <div className={`text-[#F5F5F5] min-h-screen mt-35  ${isFormOpen ? "blur-sm" : ""}`}>
+      <div className={`text-[#F5F5F5] w-80 lg:w-full min-h-screen mt-35  ${isFormOpen ? "blur-sm" : ""}`}>
         {/* Section 1 A: Hero section */}
         <div className="hero-section flex items-center justify-center">
 
@@ -103,7 +103,7 @@ function Home() {
 
         {/* Section 2 */}
         {/* platform we support */}
-        <div className=' bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-10 mt-20 md:mt-40 flex flex-wrap justify-center items-center'>
+        <div className=' bg-linear-to-b from-[#08101F] via-[#0D162A] to-[#111C30] p-2 md:p-5 lg:p-10 mt-20 md:mt-40 flex flex-wrap justify-center items-center rounded-xl'>
           <div className='w-full p-5'>
             <h1 className='w-full text-3xl text-center font-bold'>Analyze Internships From Your Favorite Platforms</h1>
             <p className='text-lg pt-3 text-center'>Verify internship listings from popular job boards and company career pages in one place.</p>
@@ -125,13 +125,13 @@ function Home() {
 
         {/* Section 3 */}
         {/* how we work */}
-        <div>
+        <div className='mt-5 '>
           <How_we_work />
         </div>
 
         {/* Section 4 */}
         {/* Red Flags we detect */}
-        <div>
+        <div className='mt-5'>
           <Flags_we_detect />
         </div>
       </div>

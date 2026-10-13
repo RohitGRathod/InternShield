@@ -13,7 +13,7 @@ function Analyze() {
     const analyzeHook = useAnalyze()
     const {isFormOpen} = useContext(FormContext)
     const {loading,result,error} = analyzeHook
-   
+   const [loadingText,setLoadingText] = useState("Analyzing the internship...")
     const navigate = useNavigate()
     useEffect(() => {
     console.log(error)
@@ -23,12 +23,40 @@ function Analyze() {
         toast.error("Error occurred while analyzing the input. Please try again.")
       }
     }, [result, navigate,error])
+  
+ useEffect(() => {
+  if(!loading) return;
+    let seconds = 0;
+    const timer = setInterval(() => {
+      seconds++;
+      setLoadingText("Analyzing the internship...");
+      if (seconds <= 10) {
+        setLoadingText("Getting Warmed Up...");
+      } else if (seconds <= 20) {
+        setLoadingText("Processing the Details...");
+      } else if (seconds <= 30) {
+        setLoadingText("Using the AI model for further analysis...");
+      } else if (seconds <= 40) {
+        setLoadingText("Finalising the analysis...");
+      } else if (seconds <= 50) {
+        setLoadingText("Almost done...");
+      }
+
+      if (seconds === 50) {
+        clearInterval(timer);
+      }
+    }, 1000);
+
+    // Cleanup when component unmounts
+    return () => clearInterval(timer);
+  }, [loading]);
     if(loading){
         return(
             <div className='w-full text-[#b9d6f2] flex justify-center  min-h-screen gap-4'>
-                <div className='w-full p-5  lg:w-3/4'>
-                    <div className='w-full h-[50vh] flex justify-center items-center'>
+                <div className='w-full p-5 flex justify-center items-center'>
+                    <div className='w-full h-[50vh]'>
                      <span class="loader"></span>
+                      <p className='w-full text-xl md:text-2xl font-semibold text-center pt-5'>{loadingText}</p>
                     </div>
                 </div>
             </div>
@@ -37,7 +65,7 @@ function Analyze() {
    
     return (
         <div className={`text-[#F5F5F5] flex justify-center items-center min-h-screen p-5 md:p-20 ${isFormOpen ? "blur-sm" : ""}`}>
-            <div className='w-11/12 min-h-screen rounded-2xl shadow-xl bg-linear-to-br from-[#050816] via-[#080c1966] to-[#0b1224b3]  '>
+            <div className='w-11/12 min-h-screen rounded-2xl shadow-xl   '>
 
 
                 {/* buttons to navigate to options */}

@@ -19,8 +19,9 @@ function Result_analysis_box({ title, sub_text }) {
 function Analysis_result() {
   const { id } = useParams()
   const [reasons, setReasons] = useState([])
+  
   const { loading, error, result } = useGetInternship(id)
-  const {isFormOpen} = useContext(FormContext)
+  const { isFormOpen } = useContext(FormContext)
   const [internship_red_flags, setInternship_red_flags] = useState([])
   const [internshipResult, setInternshipResult] = useState("")
   const [color, setColor] = useState("")
@@ -59,17 +60,22 @@ function Analysis_result() {
     return res
   }
   useEffect(() => {
+    if (!result) return
     setRedFlags(result)
     setResult(result.score)
     setReasons(converToArr(result.reason))
   }, [result])
+
+  
+
 
   if (loading) {
     return (
       <div className='w-full text-[#b9d6f2] flex justify-center  min-h-screen gap-4'>
         <div className='w-full p-5  lg:w-3/4'>
           <div className='w-full h-[50vh] flex justify-center items-center'>
-            <span class="loader"></span>
+            <span className="loader"></span>
+           
           </div>
         </div>
       </div>
@@ -145,29 +151,29 @@ function Analysis_result() {
         {/* Section 3 : Reason for intership being scammy */}
         <div className='w-full flex flex-wrap justify-center items-center'>
           <div className='w-full shadow-lg  p-10 bg-[#0d162ab7]'>
-          <h2 className='w-full text-2xl font-bold text-center'>Why this Internship is flagged as scam?</h2>
+            <h2 className='w-full text-2xl font-bold text-center'>Score Breakdown</h2>
             {
-              reasons.length == 0 && 
+              reasons.length == 0 &&
               <div>
 
-              <p className='text-2xl font-semibold text-center  w-full pt-5'>No scam detected</p>
-              <p className='text-xl text-center pt-2 text-[#00C853]'>You can apply with confidence</p>
+                <p className='text-2xl font-semibold text-center  w-full pt-5'>No scam detected</p>
+                <p className='text-xl text-center pt-2 text-[#00C853]'>You can apply with confidence</p>
               </div>
             }
-            
-              <div className='w-full pt-10'>
-                {
-              reasons.length > 0 &&
-              reasons.map((item, index) => (
-                <div key={index} className='flex gap-3 justify-start items-center'>
 
-                  <div className='w-3 h-3 rounded-full bg-[#EF4444]'></div>
-                  <div className='text-lg pl-2 text-left md:text-xl font-semibold'>
-                    {item}
+            <div className='w-full pt-10'>
+              {
+                reasons.length > 0 &&
+                reasons.map((item, index) => (
+                  <div key={index} className='flex gap-3 justify-start items-center'>
+
+                    <div className='w-3 h-3 rounded-full bg-[#EF4444]'></div>
+                    <div className='text-lg pl-2 text-left md:text-xl font-semibold'>
+                      {item}
+                    </div>
                   </div>
-                </div>
-              ))
-            }
+                ))
+              }
             </div>
           </div>
 
@@ -177,7 +183,7 @@ function Analysis_result() {
         <div>
           <Flags_we_detect />
         </div>
-      
+
 
         {/* Company analysis you can add */}
       </div>

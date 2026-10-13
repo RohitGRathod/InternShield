@@ -68,7 +68,7 @@ const Report_internship = () => {
 
     return (
         <div className='mt-10 text-[#F5F5F5]'>
-            <form action="" className='w-120 h-160 p-3 rounded-2xl shadow-2xl flex flex-wrap justify-center items-center border border-[rgba(226,180,96,.15)] bg-linear-to-br from-[#050816] via-[#080c1966] to-[#0b1224b3] '
+            <form action="" className='w-90 md:100 lg:120 h-160 p-3 rounded-2xl shadow-2xl flex flex-wrap justify-center items-center border border-[rgba(226,180,96,.15)] bg-linear-to-br from-[#050816] via-[#080c1966] to-[#0b1224b3] '
                 onSubmit={handleSubmit}
             >
                 {/* Company name */}
